@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Гласные-сестрички: слоги и счёт — развивающие игры для детей 6 лет: разложи слова на слоги, бусы-счёт, обведи гласную-сестричку, найди слова с гласной | Папильон Яша</title>
+<meta name="description" content="Онлайн-занятие «Гласные-сестрички: слоги и счёт» — развивающие игры для детей 6 лет, подготовка к школе: разложи слова на слоги, бусы-счёт (сколько букв О, А или И), обведи гласную-сестричку, найди слова с гласной У, И, А, Ю. Играем с папильоном Яшей, Наташей и Баловашкой!">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { width:100%; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:#EAF6EE; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  .app { width:100%; max-width:960px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  .screen { display:none; width:100%; flex-direction:column; align-items:center; padding:10px 10px 16px; min-height:100vh; background:linear-gradient(180deg,#EAF6EE,#DFF0DF); }
+  .screen.on { display:flex; }
+  #scr-title { justify-content:space-evenly; }
+  h1 { color:#2E7D32; font-size:clamp(28px,6.4vw,46px); text-align:center; margin:6px 0 2px; line-height:1.1; text-wrap:balance; }
+  h2 { color:#2E7D32; font-size:clamp(18px,4.6vw,28px); text-align:center; margin:0; line-height:1.12; }
+  p { color:#1A1A1A; font-size:clamp(26px,6vw,34px); text-align:center; }
+  .sub { color:#1A1A1A; font-size:clamp(22px,5.2vw,30px); text-align:center; text-wrap:balance; }
+  .feedback { color:#1A1A1A; font-size:clamp(21px,5vw,29px); font-weight:bold; text-align:center; min-height:1.2em; line-height:1.25; }
+  .smallblack { color:#1A1A1A; font-size:clamp(18px,4.4vw,22px); text-align:center; line-height:1.35; }
+  .green { color:#2E7D32; }
+  .vowel { color:#D32F2F; }
+  .cons { color:#0D3C8F; }
+  .btn { background:#fff; border:3px solid #2E7D32; color:#1A1A1A; font-weight:bold; font-size:clamp(18px,4.2vw,22px); border-radius:14px; padding:10px 20px; min-height:56px; cursor:pointer; touch-action:manipulation; }
+  .btn:active { transform:scale(.96); }
+  .btn.green { background:#2E7D32; color:#fff; }
+  .btn.big { min-height:62px; padding:12px 30px; font-size:clamp(22px,5.2vw,28px); }
+  .topbar { width:100%; max-width:760px; display:flex; justify-content:space-between; align-items:center; padding:2px 4px 4px; }
+  .topbar .num { color:#2E7D32; font-size:clamp(17px,4.4vw,22px); }
+  .herohead { display:flex; align-items:center; justify-content:center; gap:8px; margin:2px 0 4px; flex-wrap:nowrap; width:100%; max-width:760px; }
+  .herohead img { width:clamp(50px,11.5vw,72px); height:clamp(50px,11.5vw,72px); border-radius:50%; object-fit:cover; border:3px solid #C8E6C9; flex:0 0 auto; }
+  .reward { display:none; flex-direction:column; align-items:center; gap:8px; margin-top:6px; width:100%; }
+  .reward.show { display:flex; flex:1; justify-content:center; }
+  .reward img { height:min(30vh,240px); max-width:92vw; object-fit:contain; border-radius:16px; }
+  .reward .big { color:#2E7D32; font-size:clamp(30px,7vw,46px); font-weight:bold; }
+  .vbtns { display:flex; gap:10px; justify-content:center; margin-top:8px; flex-wrap:wrap; }
+  .vcenter { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; gap:2px; }
+  .tbody { width:100%; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; }
+  .vbox { width:100%; max-width:min(720px,96vw); }
+  .vbox video { width:100%; max-height:34vh; object-fit:contain; display:block; background:transparent; }
+  .vbox.logo { max-width:min(40vh,72vw,340px); }
+  .vbox.logo video { max-height:40vh; }
+  #scr-video .vbox video { max-height:56vh; }
+  .vowline { display:flex; gap:clamp(4px,1.4vw,10px); justify-content:center; align-items:center; font-weight:900; color:#D32F2F; font-size:clamp(22px,5.8vw,32px); line-height:1; white-space:nowrap; }
+  .pop { animation:popin .35s ease; }
+  @keyframes popin { 0%{transform:scale(.8)} 60%{transform:scale(1.08)} 100%{transform:scale(1)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+  .no { animation:shake .4s; }
+
+  .sadpop { position:fixed; right:8px; bottom:86px; width:min(26vw,120px); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; transform:translateY(8px); z-index:60; }
+  .sadpop.show { opacity:1; transform:translateY(0); }
+  .sadpop img { width:100%; border-radius:14px; border:3px solid #C8E6C9; background:#fff; }
+
+  /* ===== ЗАДАНИЕ 1: разложи на слоги ===== */
+  .g1pic { width:clamp(130px,44vw,200px); height:clamp(130px,44vw,200px); object-fit:contain; border-radius:14px; display:block; margin:0 auto; background:#fff; border:3px solid #C8E6C9; }
+  .g1word { font-weight:900; font-size:clamp(28px,7.4vw,42px); line-height:1.15; text-align:center; }
+  .g1heroes { display:flex; gap:6px; justify-content:center; width:100%; flex-wrap:nowrap; }
+  .g1hero { background:#fff; border:3px solid #C8E6C9; border-radius:14px; padding:4px 3px 6px; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; font-family:inherit; width:clamp(92px,28vw,138px); touch-action:manipulation; transition:transform .15s, border-color .15s; }
+  .g1hero img { width:clamp(56px,17vw,88px); height:clamp(56px,17vw,88px); border-radius:50%; object-fit:cover; }
+  .g1hero span { font-size:clamp(14px,3.6vw,18px); font-weight:700; color:#1A1A1A; white-space:nowrap; }
+  .g1hero.sel { border-color:#2E7D32; transform:scale(1.04); }
+
+  /* ===== ЗАДАНИЕ 2: бусы-счёт ===== */
+  .g2goal { display:flex; align-items:center; gap:8px; font-size:clamp(18px,4.6vw,24px); font-weight:700; color:#2E7D32; }
+  .g2goalL { display:inline-flex; align-items:center; justify-content:center; width:clamp(42px,10.5vw,56px); height:clamp(42px,10.5vw,56px); border-radius:50%; border:3px solid #C8E6C9; background:#fff; color:#D32F2F; font-size:clamp(24px,6vw,34px); font-weight:900; line-height:1; }
+  .g2pic { width:clamp(110px,36vw,170px); height:clamp(110px,36vw,170px); object-fit:contain; border-radius:14px; display:block; margin:0 auto; background:#fff; border:3px solid #C8E6C9; }
+  .g2word { display:flex; gap:2px; justify-content:center; align-items:center; flex-wrap:nowrap; }
+  .g2l { min-width:clamp(34px,8.4vw,52px); height:clamp(50px,12.5vw,66px); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:clamp(28px,7.8vw,44px); line-height:1; cursor:pointer; transition:transform .22s, opacity .22s; }
+  .g2l.hit { transform:scale(1.18); }
+  .g2l.done { opacity:.45; cursor:default; }
+  .g2thread { position:relative; width:min(340px,88vw); height:64px; margin-top:2px; }
+  .g2thread::before { content:''; position:absolute; left:0; right:0; top:50%; height:3px; margin-top:-1.5px; background:#A5C9A0; border-radius:3px; }
+  .g2bead { position:absolute; top:50%; left:50%; width:clamp(26px,6.8vw,34px); height:clamp(26px,6.8vw,34px); border-radius:50%; transform:translate(-50%,-50%); background:radial-gradient(circle at 35% 30%,#ff9e94,#D32F2F 68%); box-shadow:inset -3px -4px 6px rgba(120,0,0,.35),0 3px 6px rgba(0,0,0,.28); z-index:2; transition:left .28s ease; }
+  .g2q { display:none; flex-direction:column; align-items:center; gap:4px; width:100%; }
+  .g2q.show { display:flex; }
+  .g2q .qtext { font-size:clamp(20px,5vw,26px); font-weight:700; color:#1A1A1A; }
+  .g2nums { display:flex; gap:10px; justify-content:center; }
+  .g2num { min-width:clamp(58px,16vw,76px); min-height:56px; padding:6px 0; font-size:clamp(24px,6vw,32px); }
+
+  /* ===== ЗАДАНИЕ 3: обведи гласную-сестричку ===== */
+  .g3pair { display:flex; gap:clamp(6px,3vw,20px); justify-content:center; align-items:center; }
+  .g3bright, .g3trace { width:clamp(120px,34vw,190px); height:auto; display:block; }
+  .g3trace { touch-action:none; }
+  .g3bright path { fill:none; stroke:#D32F2F; stroke-width:26; stroke-linecap:round; stroke-linejoin:round; }
+  .g3bright circle { fill:#D32F2F; }
+  .g1road { fill:none; stroke:#CDD3DA; stroke-width:26; stroke-linecap:round; stroke-linejoin:round; }
+  .g1guide { fill:none; stroke:#A9B3BF; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:4 8; }
+  .g1start { fill:#F4A83E; stroke:#fff; stroke-width:3; }
+  .g1inkdot { fill:#D32F2F; }
+  .g1lbl { font-size:clamp(16px,4.2vw,20px); color:#2E7D32; font-weight:bold; text-align:center; }
+  .g1row { display:flex; align-items:center; justify-content:center; gap:8px; }
+  .g1wave { display:none; gap:5px; align-items:center; justify-content:center; height:24px; }
+  .g1wave.on { display:flex; }
+  .g1wave i { display:block; width:6px; height:8px; border-radius:4px; background:#D32F2F; animation:wv .8s ease-in-out infinite; }
+  .g1wave i:nth-child(2){ animation-delay:.12s; }
+  .g1wave i:nth-child(3){ animation-delay:.24s; }
+  .g1wave i:nth-child(4){ animation-delay:.36s; }
+  .g1wave i:nth-child(5){ animation-delay:.48s; }
+  @keyframes wv { 0%,100%{height:8px;opacity:.5} 50%{height:24px;opacity:1} }
+
+  /* ===== ЗАДАНИЕ 4: вставь гласные буквы ===== */
+  .g4pic { width:clamp(120px,40vw,180px); height:clamp(120px,40vw,180px); object-fit:contain; border-radius:14px; display:block; margin:0 auto; background:#fff; border:3px solid #C8E6C9; }
+  .g4word { display:flex; gap:4px; justify-content:center; align-items:center; font-weight:900; font-size:clamp(30px,7.8vw,44px); line-height:1; }
+  .g4l { min-width:clamp(30px,7.6vw,46px); height:clamp(48px,11.5vw,62px); display:flex; align-items:center; justify-content:center; }
+  .g4l.bled { color:#F2C4C4; }
+  .g4l.g4done { color:#D32F2F; }
+  .g4vars { display:flex; gap:8px; justify-content:center; width:100%; flex-wrap:nowrap; }
+  .g4var { background:#fff; border:3px solid #C8E6C9; border-radius:12px; width:clamp(62px,16vw,80px); height:clamp(60px,15.4vw,78px); font-family:inherit; font-weight:900; font-size:clamp(30px,8.4vw,42px); color:#D32F2F; cursor:pointer; touch-action:manipulation; transition:transform .15s, border-color .15s; }
+  .g4var.no { animation:shake .4s; }
+
+  @media (max-height:719px){
+    .g1pic { width:clamp(100px,36vw,150px); height:clamp(100px,36vw,150px); }
+    .g4pic { width:clamp(92px,32vw,130px); height:clamp(92px,32vw,130px); }
+    .g3bright, .g3trace { width:clamp(100px,29vw,150px); }
+  }
+  @media (max-width:640px){
+    .screen { padding:8px 8px 12px; }
+    .btn { padding:9px 16px; }
+    .herohead img { width:clamp(44px,11vw,56px); height:clamp(44px,11vw,56px); }
+  }
+  @media (min-width:700px){
+    body { -webkit-user-select:text; user-select:text; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="sadpop" id="sadPop"><img id="sadImg" src="images/sad_balo.jpg" alt=""></div>
+
+<!-- 1. ТИТУЛ -->
+<div class="screen on" id="scr-title">
+  <div class="vbox logo">
+    <video id="logoV" muted loop playsinline preload="auto" poster="video/logo_poster.jpg" src="video/logo.mp4" style="background:url('video/logo_poster.jpg') center/contain no-repeat;"></video>
+  </div>
+  <h1>Гласные-сестрички: слоги и счёт</h1>
+  <div class="vowline" aria-label="Гласные буквы"><span>А</span><span>О</span><span>У</span><span>И</span><span>Э</span><span>Ы</span><span>Я</span><span>Ё</span><span>Ю</span><span>Е</span></div>
+  <p class="sub green" style="font-weight:bold;font-size:clamp(20px,4.8vw,28px);">Развивающие игры для детей 6 лет</p>
+  <div class="vbtns" style="margin-top:12px">
+    <button class="btn big" data-click="startGame()">▶ Играть</button>
+    <button class="btn" data-click="playRule()">▶ Правило</button>
+  </div>
+</div>
+
+<!-- 2. ВИДЕО-НАЧАЛО -->
+<div class="screen" id="scr-video">
+  <div class="topbar"><span class="num">Начало</span><span></span></div>
+  <div class="vcenter">
+    <div class="vbox">
+      <video id="vNach" playsinline preload="metadata" poster="video/nachalo_poster.jpg" src="video/nachalo.mp4" style="background:url('video/nachalo_poster.jpg') center/contain no-repeat;"></video>
+    </div>
+    <div class="vbtns">
+      <button class="btn" data-click="playVid('vNach')">▶ Послушать</button>
+      <button class="btn green" data-click="goScreen('scr-g1')">Дальше ➡</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. ЗАДАНИЕ 1. РАЗЛОЖИ НА СЛОГИ -->
+<div class="screen" id="scr-g1">
+  <div class="topbar"><span class="num">Задание 1 из 4 · слово <span id="g1n">1</span> из 9</span><span></span></div>
+  <div class="herohead multi"><img src="images/hero_nat.jpg" alt="Наташа"><img src="images/hero_yash.jpg" alt="Яша"><img src="images/hero_bl.jpg" alt="Баловашка"><h2>Разложи на слоги</h2></div>
+  <div id="g1body" class="tbody">
+    <p class="sub green" style="font-weight:bold;">Сколько слогов в слове?</p>
+    <img id="g1img" class="g1pic" src="images/w_dom.jpg" alt="дом">
+    <div class="g1word" id="g1word"></div>
+    <div class="g1heroes" id="g1heroes">
+      <button class="g1hero" data-h="1"><img src="images/hero_nat.jpg" alt="Наташа"><span>1 слог</span></button>
+      <button class="g1hero" data-h="2"><img src="images/hero_yash.jpg" alt="Яша"><span>2 слога</span></button>
+      <button class="g1hero" data-h="3"><img src="images/hero_bl.jpg" alt="Баловашка"><span>3 слога</span></button>
+    </div>
+    <p class="feedback" id="g1fb">&nbsp;</p>
+  </div>
+  <div class="reward" id="g1Rew">
+    <img src="images/reward_balo.jpg" alt="Баловашка">
+    <div class="big">Молодец!</div>
+    <p class="feedback green" style="min-height:0;">Ты разложил все слова на слоги!</p>
+    <div class="vbtns"><button class="btn" data-click="g1Start()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-g2')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="g1Skip" style="display:none;margin-top:8px;" data-click="g1Finish(true)">Пропустить ➡</button>
+</div>
+
+<!-- 4. ЗАДАНИЕ 2. БУСЫ-СЧЁТ -->
+<div class="screen" id="scr-g2">
+  <div class="topbar"><span class="num">Задание 2 из 4 · слово <span id="g2n">1</span> из 12</span><span></span></div>
+  <div class="herohead"><img src="images/hero_nat.jpg" alt="Наташа"><h2>Бусы-счёт</h2></div>
+  <div id="g2body" class="tbody">
+    <div class="g2goal">Считаем гласные буквы <span class="g2goalL" id="g2goal">О</span></div>
+    <img id="g2img" class="g2pic" src="images/w_slon.jpg" alt="слон">
+    <div class="g2word" id="g2word"></div>
+    <div class="g2thread" id="g2thread"></div>
+    <div class="g2q" id="g2q">
+      <div class="qtext">Сколько букв <b id="g2qL">О</b>?</div>
+      <div class="g2nums">
+        <button class="btn g2num" data-n="1">1</button>
+        <button class="btn g2num" data-n="2">2</button>
+        <button class="btn g2num" data-n="3">3</button>
+      </div>
+    </div>
+  </div>
+  <div class="reward" id="g2Rew">
+    <img src="images/reward_nat.jpg" alt="Наташа">
+    <div class="big">Молодец!</div>
+    <p class="feedback green" style="min-height:0;">Ты посчитал все буквы!</p>
+    <div class="vbtns"><button class="btn" data-click="g2Start()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-g3')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="g2Skip" style="display:none;margin-top:8px;" data-click="g2Finish(true)">Пропустить ➡</button>
+</div>
+
+<!-- 5. ЗАДАНИЕ 3. ОБВЕДИ ГЛАСНУЮ-СЕСТРИЧКУ -->
+<div class="screen" id="scr-g3">
+  <div class="topbar"><span class="num">Задание 3 из 4 · буква <span id="g3n">1</span> из 5</span><span></span></div>
+  <div class="herohead"><img src="images/hero_yash.jpg" alt="Яша"><h2>Обведи гласную-сестричку</h2></div>
+  <div id="g3body" class="tbody">
+    <div class="g3pair">
+      <svg class="g3bright" id="g3bright" viewBox="0 0 200 240" aria-label="Буква-образец"></svg>
+      <svg class="g3trace" id="g3svg" viewBox="0 0 200 240" aria-label="Буква для обводки"></svg>
+    </div>
+    <div class="g1row">
+      <div class="g1wave" id="g3wave"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="g1lbl" id="g3lbl">Обведи букву</div>
+    </div>
+    <button class="btn" id="g3showBtn" style="display:none;min-height:48px;padding:6px 14px;font-size:clamp(15px,3.9vw,19px);" data-click="g3ShowMe()">▶ Покажи</button>
+    <p class="feedback" id="g3fb">&nbsp;</p>
+  </div>
+  <div class="reward" id="g3Rew">
+    <img src="images/reward_yasha.jpg" alt="Яша">
+    <div class="big">Молодец!</div>
+    <p class="feedback green" style="min-height:0;">Ты обвёл все гласные-сестрички!</p>
+    <div class="vbtns"><button class="btn" data-click="g3Start()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-g4')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="g3Skip" style="display:none;margin-top:8px;" data-click="g3Finish(true)">Пропустить ➡</button>
+</div>
+
+<!-- 6. ЗАДАНИЕ 4. ВСТАВЬ ГЛАСНУЮ -->
+<div class="screen" id="scr-g4">
+  <div class="topbar"><span class="num">Задание 4 из 4 · слово <span id="g4n">1</span> из 11</span><span></span></div>
+  <div class="herohead"><img src="images/hero_bl.jpg" alt="Баловашка"><h2>Вставь гласные буквы</h2></div>
+  <div id="g4body" class="tbody">
+    <p class="sub green" style="font-weight:bold;">Выбери нужную гласную</p>
+    <img id="g4img" class="g4pic" src="images/w_dom.jpg" alt="дом">
+    <div class="g4word" id="g4word"></div>
+    <div class="g4vars" id="g4vars"></div>
+    <p class="feedback" id="g4fb">&nbsp;</p>
+  </div>
+  <div class="reward" id="g4Rew">
+    <img src="images/reward_g4.jpg" alt="Яша">
+    <div class="big">Молодец!</div>
+    <p class="feedback green" style="min-height:0;">Ты вставил все гласные!</p>
+    <div class="vbtns"><button class="btn" data-click="g4Start()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-itog')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="g4Skip" style="display:none;margin-top:8px;" data-click="g4Finish(true)">Пропустить ➡</button>
+</div>
+
+<!-- 7. ВИДЕО-ИТОГ -->
+<div class="screen" id="scr-itog">
+  <div class="topbar"><span class="num">Итог</span><span></span></div>
+  <div class="vcenter">
+    <div class="vbox"><video id="vItog" playsinline preload="none" poster="video/itog_poster.jpg" src="video/itog.mp4" style="background:url('video/itog_poster.jpg') center/contain no-repeat;"></video></div>
+    <div class="vbtns"><button class="btn" data-click="playVid('vItog')">▶ Послушать</button><button class="btn green" data-click="goScreen('scr-zvezda')">Дальше ➡</button></div>
+  </div>
+</div>
+
+<!-- 8. ФИНАЛ: ЗВЁЗДОЧКА + МАМЕ -->
+<div class="screen" id="scr-zvezda">
+  <div class="topbar"><span class="num">Звёздочка</span><span></span></div>
+  <div class="vcenter">
+    <div class="vbox" style="max-width:min(560px,92vw);"><video id="vZvez" playsinline preload="none" poster="video/zvezda_poster.jpg" src="video/zvezda.mp4" style="background:url('video/zvezda_poster.jpg') center/contain no-repeat;"></video></div>
+    <div class="vbtns"><button class="btn" id="play_vZvez" data-click="playZvez()">▶ Посмотреть: звёздочка!</button></div>
+    <div id="momBox" style="display:none;max-width:min(640px,94vw);margin-top:10px;">
+      <p class="feedback green" style="font-size:clamp(18px,4.2vw,22px);">Маме 💛</p>
+      <p class="smallblack">Спросите ребёнка: сколько слогов в слове? Сколько букв О в слове носорог? Сколько букв А в слове ананас? Назови пары А–Я, О–Ё, У–Ю, Э–Е, Ы–И. Вставь все гласные буквы в слово. Спойте вместе: А-Я, О-Ё, У-Ю, Э-Е, Ы-И.</p>
+    </div>
+    <div class="vbtns"><button class="btn" id="againBtn" style="display:none;" data-click="location.reload()">🔄 Пройти ещё раз</button></div>
+  </div>
+</div>
+
+</div>
+<script>
+'use strict';
+
+/* ===== ЗВУК ===== */
+var curAudio = null, tones = [], sndToken = 0;
+function hush() {
+  sndToken++;
+  if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+  document.querySelectorAll('video').forEach(function (v) { try { if (!v.muted) v.pause(); } catch (e) {} });
+}
+function hushTones() { tones.forEach(function (o) { try { o.stop(); } catch (e) {} }); tones = []; }
+var SND = null, SND_OK = false, SND_USED = false;
+var SILENT_WAV = 'data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==';
+function sndEl() { if (!SND) { SND = new Audio(); SND.preload = 'auto'; } return SND; }
+function unlockSnd() {
+  if (SND_OK || SND_USED) return;
+  var a = sndEl();
+  try { if (!a.paused) return; } catch (e) {}
+  try {
+    a.src = SILENT_WAV;
+    var pr = a.play();
+    if (pr && pr.then) pr.then(function () { SND_OK = true; }).catch(function () {});
+    else SND_OK = true;
+  } catch (e) {}
+}
+function playSound(name, after) {
+  hush();
+  var tok = sndToken;
+  var a = sndEl();
+  SND_USED = true;
+  curAudio = a;
+  var done = false, guard = null, guard2 = null;
+  function fin() {
+    if (done) return; done = true;
+    if (guard) { clearTimeout(guard); guard = null; }
+    if (guard2) { clearTimeout(guard2); guard2 = null; }
+    if (curAudio === a) curAudio = null;
+    if (after && tok === sndToken) after();
+  }
+  a.onended = fin;
+  a.onerror = fin;
+  a.onloadedmetadata = function () {
+    if (done) return;
+    try { var d = a.duration; if (d && isFinite(d)) { if (guard2) clearTimeout(guard2); guard2 = setTimeout(fin, d * 1000 + 800); } } catch (e) {}
+  };
+  guard = setTimeout(fin, 15000);
+  a.src = 'sounds/' + name + '.mp3';
+  try { a.currentTime = 0; } catch (e) {}
+  var pr = a.play();
+  if (pr && pr.catch) pr.catch(function () { fin(); });
+}
+var PRAISE = ['good_molodec', 'good_umnichka', 'good_verno', 'good_da', 'good_tochno', 'good_konechno', 'good_horosho', 'good_ugu', 'good_vnimatelnyj'];
+var HAVE = ['bad_pochti', 'bad_podumaj', 'bad_ne_sovsem'];
+var gi = 0, bi = 0;
+document.addEventListener('pointerdown', function () { try { ac(); } catch (e) {} }, true);
+document.addEventListener('click', function () { unlockSnd(); }, true);
+document.addEventListener('touchend', function () { unlockSnd(); }, true);
+function praise(after) { playSound(PRAISE[gi % PRAISE.length], after); gi++; }
+function almost(after) { playSound(HAVE[bi % HAVE.length], after); bi++; }
+function playVid(id) {
+  var v = document.getElementById(id);
+  hush(); v.muted = false;
+  v.play().catch(function () { v.muted = true; v.play().catch(function () {}); });
+}
+
+/* герой-реакция */
+var HEROES_SAD = { yasha: 'images/sad_yasha.jpg', natasha: 'images/sad_nat.jpg', balovashka: 'images/sad_balo.jpg' };
+var HEROES_OK = { yasha: 'images/reward_yasha.jpg', natasha: 'images/reward_nat.jpg', balovashka: 'images/hero_bl.jpg' };
+var curHero = 'balovashka', sadTimer = null;
+function setHero(h) { curHero = h; document.getElementById('sadImg').src = HEROES_SAD[h]; }
+function popHero(ok) {
+  var p = document.getElementById('sadPop');
+  document.getElementById('sadImg').src = ok ? HEROES_OK[curHero] : HEROES_SAD[curHero];
+  p.classList.add('show');
+  clearTimeout(sadTimer);
+  sadTimer = setTimeout(function () { p.classList.remove('show'); }, ok ? 1100 : 1500);
+}
+
+/* ===== ЭКРАНЫ ===== */
+var curScreen = 'scr-title';
+var ONSHOW = {
+  'scr-title': function () { try { document.getElementById('logoV').play().catch(function () {}); } catch (e) {} },
+  'scr-video': function () { preloadV('vNach'); setTimeout(function () { if (curScreen === 'scr-video') playVid('vNach'); }, 400); },
+  'scr-g1': function () { setHero('balovashka'); g1Start(); },
+  'scr-g2': function () { setHero('natasha'); g2Start(); },
+  'scr-g3': function () { setHero('yasha'); g3Start(); },
+  'scr-g4': function () { setHero('balovashka'); g4Start(); },
+  'scr-itog': function () { preloadV('vItog'); setTimeout(function () { if (curScreen === 'scr-itog') playVid('vItog'); }, 400); },
+  'scr-zvezda': function () { preloadV('vZvez'); playZvez(); }
+};
+function showScreen(id) {
+  hush(); hushTones();
+  document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+  curScreen = id;
+  if (id === 'scr-title') { var lv = document.getElementById('logoV'); try { lv.play().catch(function () {}); } catch (e) {} }
+  if (ONSHOW[id]) ONSHOW[id]();
+  window.scrollTo(0, 0);
+}
+function goScreen(id) { showScreen(id); }
+function preloadV(id) { var v = document.getElementById(id); try { v.preload = 'auto'; v.load(); } catch (e) {} }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function tap(el, fn) {
+  var last = 0;
+  el.addEventListener('click', function (e) { var t = Date.now(); if (t - last < 350) return; last = t; fn.call(el, e); });
+  el.style.touchAction = 'manipulation';
+}
+function pw(text) {
+  var out = '';
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if ('аеёиоуыэюяАЕЁИОУЫЭЮЯ'.indexOf(ch) >= 0) out += '<span class="vowel">' + ch + '</span>';
+    else if ('бвгджзйклмнпрстфхцчшщъьБВГДЖЗЙКЛМНПРСТФХЦЧШЩЪЬ'.indexOf(ch) >= 0) out += '<span class="cons">' + ch + '</span>';
+    else out += ch;
+  }
+  return out;
+}
+function isVowel(ch) { return 'АЕЁИОУЫЭЮЯ'.indexOf(String(ch).toUpperCase()) >= 0; }
+var AC = null;
+function ac() { if (!AC) { var C = window.AudioContext || window.webkitAudioContext; AC = new C(); } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tone(freq, dur, type, vol) {
+  try {
+    var c = ac(); var o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.value = freq; o.connect(g); g.connect(c.destination);
+    var t = c.currentTime;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.onended = function () { var k = tones.indexOf(o); if (k >= 0) tones.splice(k, 1); };
+    tones.push(o); o.start(t); o.stop(t + dur + 0.03);
+  } catch (e) {}
+}
+function ding() { tone(920, 0.14, 'sine', 0.28); tone(1380, 12e-2, 'sine', 0.16); }
+function jingle() { tone(660, 0.13, 'sine', 0.2); setTimeout(function () { tone(880, 0.13, 'sine', 0.2); }, 110); setTimeout(function () { tone(1320, 0.26, 'sine', 0.2); }, 230); }
+function melody() { tone(660, 0.1, 'sine', 0.22); setTimeout(function () { tone(880, 0.1, 'sine', 0.22); }, 95); setTimeout(function () { tone(1100, 0.18, 'sine', 0.22); }, 190); }
+function confetti() {
+  var ch = ['⭐', '✨', '🎉', '🎊', '💛'];
+  for (var i = 0; i < 24; i++) {
+    var s = document.createElement('span');
+    s.className = 'conf'; s.textContent = ch[i % ch.length];
+    s.style.position = 'fixed'; s.style.top = '-8vh'; s.style.zIndex = '70'; s.style.pointerEvents = 'none';
+    s.style.left = (Math.random() * 96) + 'vw';
+    s.style.animation = 'fall linear forwards';
+    s.style.animationDuration = (1.3 + Math.random() * 1.2) + 's';
+    s.style.animationDelay = (Math.random() * 0.25) + 's';
+    s.style.fontSize = (16 + Math.random() * 14) + 'px';
+    document.body.appendChild(s);
+    setTimeout((function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; })(s), 3300);
+  }
+}
+var st = document.createElement('style');
+st.textContent = '@keyframes fall{to{transform:translateY(118vh) rotate(540deg);opacity:.9}}';
+document.head.appendChild(st);
+
+/* ===== ТИТУЛ ===== */
+var titleStarted = false;
+function startGame() {
+  if (titleStarted) return;
+  titleStarted = true;
+  var moved = false;
+  function goV() { if (moved) return; moved = true; goScreen('scr-video'); }
+  var tm = setTimeout(goV, 4200);
+  playSound('v01', function () { clearTimeout(tm); setTimeout(goV, 250); });
+}
+function playRule() { playSound('rule'); }
+
+/* ===== ЗАДАНИЕ 1. РАЗЛОЖИ НА СЛОГИ ===== */
+var G1 = [
+  { w: 'дом', syl: ['дом'], nsyl: 1, img: 'images/w_dom.jpg' },
+  { w: 'сыр', syl: ['сыр'], nsyl: 1, img: 'images/w_syr.jpg' },
+  { w: 'кит', syl: ['кит'], nsyl: 1, img: 'images/w_kit.jpg' },
+  { w: 'мама', syl: ['ма', 'ма'], nsyl: 2, img: 'images/w_mama.jpg' },
+  { w: 'луна', syl: ['лу', 'на'], nsyl: 2, img: 'images/w_luna.jpg' },
+  { w: 'окно', syl: ['ок', 'но'], nsyl: 2, img: 'images/w_okno.jpg' },
+  { w: 'молоко', syl: ['мо', 'ло', 'ко'], nsyl: 3, img: 'images/w_moloko.jpg' },
+  { w: 'машина', syl: ['ма', 'ши', 'на'], nsyl: 3, img: 'images/w_mashina.jpg' },
+  { w: 'карандаш', syl: ['ка', 'ран', 'даш'], nsyl: 3, img: 'images/w_karandash.jpg' }
+];
+var G1ORDER = [];
+var g1i = 0, g1errs = 0, g1locked = false, g1running = false;
+
+function g1Start() {
+  g1i = 0; g1errs = 0; g1locked = false; g1running = true;
+  G1ORDER = shuffle(G1.map(function (it, k) { return k; }));
+  document.getElementById('g1Rew').classList.remove('show');
+  document.getElementById('g1Skip').style.display = 'none';
+  document.getElementById('g1body').style.display = 'flex';
+  g1Show();
+  playSound('v02');
+}
+function g1Show() {
+  if (g1i >= G1.length) { g1Finish(); return; }
+  var it = G1[G1ORDER[g1i]];
+  g1locked = false; g1errs = 0;
+  document.getElementById('g1n').textContent = g1i + 1;
+  var img = document.getElementById('g1img'); img.style.display = ''; img.onerror = function () { this.style.display = 'none'; }; img.src = it.img; img.alt = it.w;
+  document.getElementById('g1word').innerHTML = pw(it.w);
+  document.querySelectorAll('#g1heroes .g1hero').forEach(function (b) { b.classList.remove('no'); });
+  document.getElementById('g1fb').innerHTML = '&nbsp;';
+}
+function g1Pick(n, btn) {
+  if (!g1running || g1locked) return;
+  var it = G1[G1ORDER[g1i]];
+  if (n === it.nsyl) {
+    g1locked = true;
+    hush(); melody(); popHero(true);
+    document.getElementById('g1word').innerHTML = pw(it.syl.join('-'));
+    document.getElementById('g1fb').innerHTML = '<span class="green">Верно! В слове ' + it.w + ' ' + it.nsyl + (it.nsyl === 1 ? ' слог' : ' слога') + '.</span>';
+    var cur = g1i;
+    setTimeout(function () { if (curScreen === 'scr-g1' && g1running && g1i === cur) g1Next(); }, 1500);
+  } else {
+    g1errs++;
+    btn.classList.add('no'); setTimeout(function () { btn.classList.remove('no'); }, 450);
+    popHero(false); almost();
+    document.getElementById('g1fb').innerHTML = 'Сколько гласных — столько слогов. Посчитай красные буквы.';
+    if (g1errs >= 3) document.getElementById('g1Skip').style.display = 'inline-block';
+  }
+}
+function g1Next() { g1i++; g1locked = false; if (g1i >= G1.length) { g1Finish(); return; } g1Show(); }
+function g1Finish(skipped) {
+  g1running = false; g1locked = false;
+  document.getElementById('g1body').style.display = 'none';
+  document.getElementById('g1Skip').style.display = 'none';
+  document.getElementById('g1Rew').classList.add('show');
+  jingle(); confetti();
+  if (skipped) praise(); else playSound('v03');
+}
+
+/* ===== ЗАДАНИЕ 2. БУСЫ-СЧЁТ ===== */
+var G2 = [
+  { w: 'слон', t: 'О', n: 1, img: 'images/w_slon.jpg', snd: 'w_slon' },
+  { w: 'носорог', t: 'О', n: 3, img: 'images/w_nosorog.jpg', snd: 'w_nosorog' },
+  { w: 'ананас', t: 'А', n: 3, img: 'images/w_ananas.jpg', snd: 'w_ananas' },
+  { w: 'банан', t: 'А', n: 2, img: 'images/w_banan.jpg', snd: 'w_banan' },
+  { w: 'баклажан', t: 'А', n: 3, img: 'images/w_baklazhan.jpg', snd: 'w_baklazhan' },
+  { w: 'молоко', t: 'О', n: 3, img: 'images/w_moloko.jpg', snd: 'w_moloko' },
+  { w: 'колобок', t: 'О', n: 3, img: 'images/w_kolobok.jpg', snd: 'w_kolobok' },
+  { w: 'молоток', t: 'О', n: 3, img: 'images/w_molotok.jpg', snd: 'w_molotok' },
+  { w: 'кирпичи', t: 'И', n: 3, img: 'images/w_kirpichi.jpg', snd: 'w_kirpichi' },
+  { w: 'лилии', t: 'И', n: 3, img: 'images/w_lilii.jpg', snd: 'w_lilii' },
+  { w: 'нитки', t: 'И', n: 2, img: 'images/w_nitki.jpg', snd: 'w_nitki' },
+  { w: 'бурундук', t: 'У', n: 3, img: 'images/w_burunduk.jpg', snd: 'w_burunduk' }
+];
+var g2i = 0, g2errs = 0, g2locked = false, g2running = false, g2count = 0, g2found = {}, g2beads = [];
+
+function g2Start() {
+  g2i = 0; g2errs = 0; g2locked = false; g2running = true;
+  document.getElementById('g2Rew').classList.remove('show');
+  document.getElementById('g2Skip').style.display = 'none';
+  document.getElementById('g2body').style.display = 'flex';
+  g2Show();
+  playSound('v04', function () { if (curScreen === 'scr-g2' && g2running && g2i === 0) playSound(G2[0].snd); });
+}
+function g2Show() {
+  if (g2i >= G2.length) { g2Finish(); return; }
+  var it = G2[g2i];
+  g2locked = false; g2count = 0; g2found = {}; g2beads = []; g2errs = 0;
+  document.getElementById('g2n').textContent = g2i + 1;
+  document.getElementById('g2goal').textContent = it.t;
+  document.getElementById('g2qL').textContent = it.t;
+  var g2img = document.getElementById('g2img'); g2img.style.display = ''; g2img.onerror = function () { this.style.display = 'none'; }; g2img.src = it.img; g2img.alt = it.w;
+  var th = document.getElementById('g2thread'); th.innerHTML = '';
+  document.getElementById('g2q').classList.remove('show');
+  document.getElementById('g2Skip').style.display = 'none';
+  var box = document.getElementById('g2word'); box.innerHTML = '';
+  it.w.split('').forEach(function (ch, idx) {
+    var s = document.createElement('span');
+    s.className = 'g2l ' + (isVowel(ch) ? 'vowel' : 'cons');
+    s.textContent = ch;
+    s.setAttribute('data-i', idx);
+    s.addEventListener('click', function () { g2LetterTap(this); });
+    box.appendChild(s);
+  });
+  document.querySelectorAll('#g2q .g2num').forEach(function (b) { b.classList.remove('no'); });
+  if (g2i > 0) playSound(it.snd);
+}
+function g2LetterTap(el) {
+  if (!g2running || g2locked) return;
+  var it = G2[g2i];
+  var idx = parseInt(el.getAttribute('data-i'), 10);
+  if (g2found[idx]) return;
+  if (it.w[idx].toLowerCase() === it.t.toLowerCase()) {
+    g2found[idx] = true; g2count++;
+    el.classList.add('hit');
+    el.classList.add('done');
+    ding();
+    g2AddBead(el);
+    if (g2count >= it.n) g2AskNumber();
+  } else {
+    g2errs++;
+    el.classList.add('no'); setTimeout(function () { el.classList.remove('no'); }, 400);
+    popHero(false); almost();
+    if (g2errs >= 3) document.getElementById('g2Skip').style.display = 'inline-block';
+  }
+}
+function g2LayoutBeads() {
+  var arr = g2beads.length === 1 ? [50] : (g2beads.length === 2 ? [35, 65] : [25, 50, 75]);
+  for (var i = 0; i < g2beads.length; i++) g2beads[i].style.left = arr[i] + '%';
+}
+function g2AddBead(letterEl) {
+  var th = document.getElementById('g2thread');
+  var bead = document.createElement('div');
+  bead.className = 'g2bead';
+  bead.style.transition = 'none';
+  bead.style.left = '50%';
+  th.appendChild(bead);
+  g2beads.push(bead);
+  g2LayoutBeads();
+  var tr = th.getBoundingClientRect();
+  var lr = letterEl.getBoundingClientRect();
+  var br = bead.getBoundingClientRect();
+  var dx = (lr.left + lr.width / 2) - (br.left + br.width / 2);
+  var dy = (lr.top + lr.height / 2) - (br.top + br.height / 2);
+  requestAnimationFrame(function () { bead.style.transition = 'left .28s ease'; });
+  if (bead.animate) {
+    bead.animate([
+      { transform: 'translate(-50%,-50%) translate(' + dx + 'px,' + dy + 'px) scale(.55)', opacity: 0.15 },
+      { transform: 'translate(-50%,-50%) translate(' + (dx * 0.55) + 'px,' + (dy * 0.55 - 42) + 'px) scale(1.02)', opacity: 1, offset: 0.55 },
+      { transform: 'translate(-50%,-50%) translate(0px,0px) scale(1)', opacity: 1 }
+    ], { duration: 640, easing: 'cubic-bezier(.22,.65,.3,1)', fill: 'both' });
+  }
+}
+function g2AskNumber() {
+  document.getElementById('g2q').classList.add('show');
+}
+function g2Pick(n, btn) {
+  if (!g2running || g2locked) return;
+  var it = G2[g2i];
+  if (g2count < it.n) return;
+  if (n === it.n) {
+    g2locked = true;
+    hush(); melody(); popHero(true);
+    var cur = g2i;
+    playSound(it.snd, function () {
+      if (curScreen === 'scr-g2' && g2running && g2i === cur) {
+        setTimeout(function () { if (curScreen === 'scr-g2' && g2running && g2i === cur) g2Next(); }, 1200);
+      }
+    });
+  } else {
+    g2errs++;
+    btn.classList.add('no'); setTimeout(function () { btn.classList.remove('no'); }, 450);
+    popHero(false); almost();
+    if (g2errs >= 3) document.getElementById('g2Skip').style.display = 'inline-block';
+  }
+}
+function g2Next() { g2i++; g2locked = false; if (g2i >= G2.length) { g2Finish(); return; } g2Show(); }
+function g2Finish(skipped) {
+  g2running = false; g2locked = false;
+  document.getElementById('g2body').style.display = 'none';
+  document.getElementById('g2Skip').style.display = 'none';
+  document.getElementById('g2Rew').classList.add('show');
+  jingle(); confetti();
+  if (skipped) praise(); else playSound('v05');
+}
+
+/* ===== ЗАДАНИЕ 3. ОБВЕДИ ГЛАСНУЮ-СЕСТРИЧКУ ===== */
+var G3 = [
+  { bright: 'А', trace: 'Я', snd: 'v29' },
+  { bright: 'О', trace: 'Ё', snd: 'v11' },
+  { bright: 'У', trace: 'Ю', snd: 'v28' },
+  { bright: 'Э', trace: 'Е', snd: 'v12' },
+  { bright: 'Ы', trace: 'И', snd: 'v14' }
+];
+var STROKES = {
+  'А': ['M100 22 L40 220', 'M100 22 L160 220', 'M62 150 H138'],
+  'О': ['M100 20 C132 20 152 60 152 120 C152 180 132 220 100 220 C68 220 48 180 48 120 C48 60 68 20 100 20 Z'],
+  'У': ['M50 22 L100 118', 'M150 22 L100 118 L62 218'],
+  'Э': ['M66 38 C124 16 170 62 170 120 C170 178 124 224 66 202', 'M68 120 H158'],
+  'Я': ['M152 22 L152 220', 'M152 22 H100 C74 22 58 44 58 76 C58 108 74 130 100 130 H152', 'M128 130 L62 220'],
+  'Ё': ['M54 38 L54 220', 'M54 38 L144 38', 'M54 129 L144 129', 'M54 220 L144 220'],
+  'Е': ['M54 22 L54 220', 'M54 22 L144 22', 'M54 121 L144 121', 'M54 220 L144 220'],
+  'Ы': ['M44 22 L44 220', 'M44 128 H84 C108 128 122 145 122 170 C122 197 107 220 82 220 H44', 'M158 22 L158 220'],
+  'И': ['M52 22 L52 220 L148 22 L148 220'],
+  'Ю': ['M30 30 L30 210', 'M30 120 H64', 'M124 30 C160 30 186 70 186 120 C186 170 160 210 124 210 C88 210 62 170 62 120 C62 70 88 30 124 30 Z']
+};
+var DOTS = { 'Ё': [[82, 13], [118, 13]] };
+var SVGNS = 'http://www.w3.org/2000/svg';
+
+var g3i = 0, g3running = false, g3tracing = false, g3drawing = false;
+var g3Samples = [], g3Covered = [], g3Ink = null, g3Attempts = 0, g3letter = '';
+
+function g3Start() {
+  g3i = 0; g3running = true; g3tracing = false; g3drawing = false;
+  document.getElementById('g3Rew').classList.remove('show');
+  document.getElementById('g3Skip').style.display = 'none';
+  document.getElementById('g3body').style.display = 'flex';
+  g3Show();
+  playSound('v06', function () { if (curScreen === 'scr-g3' && g3running && g3i === 0) playSound(G3[0].snd); });
+}
+function g3DrawBright(letter) {
+  var svg = document.getElementById('g3bright');
+  var strokes = STROKES[letter] || [];
+  var html = '';
+  strokes.forEach(function (d) { html += '<path d="' + d + '"></path>'; });
+  (DOTS[letter] || []).forEach(function (c) { html += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="13"></circle>'; });
+  svg.innerHTML = html;
+}
+function g3Show() {
+  if (g3i >= G3.length) { g3Finish(); return; }
+  var it = G3[g3i];
+  g3tracing = false; g3drawing = false; g3Attempts = 0;
+  document.getElementById('g3n').textContent = g3i + 1;
+  g3DrawBright(it.bright);
+  document.getElementById('g3fb').innerHTML = '&nbsp;';
+  document.getElementById('g3showBtn').style.display = 'none';
+  g3OpenTrace(it.trace);
+  if (g3i > 0) playSound(it.snd);
+}
+function g3OpenTrace(letter) {
+  g3letter = letter;
+  g3tracing = true; g3drawing = false; g3Attempts = 0;
+  var svg = document.getElementById('g3svg');
+  var strokes = STROKES[letter] || [];
+  var html = '';
+  strokes.forEach(function (d) { html += '<path class="g1road" d="' + d + '"></path>'; });
+  (DOTS[letter] || []).forEach(function (c) { html += '<circle class="g1road" cx="' + c[0] + '" cy="' + c[1] + '" r="7"></circle>'; });
+  strokes.forEach(function (d) { html += '<path class="g1guide" d="' + d + '"></path>'; });
+  html += '<g id="g3ink"></g>';
+  svg.innerHTML = html;
+  g3Ink = document.getElementById('g3ink');
+  var guides = svg.querySelectorAll('.g1guide');
+  g3Samples = [];
+  for (var si = 0; si < guides.length; si++) {
+    var p = guides[si], L = p.getTotalLength();
+    var n = Math.max(10, Math.round(L / 6));
+    for (var k = 0; k <= n; k++) { var q = p.getPointAtLength(L * k / n); g3Samples.push({ x: q.x, y: q.y }); }
+  }
+  (DOTS[letter] || []).forEach(function (c) { g3Samples.push({ x: c[0], y: c[1], r: 15, dot: true }); });
+  g3Covered = g3Samples.map(function () { return false; });
+  if (guides[0]) {
+    var p0 = guides[0].getPointAtLength(0);
+    var sc = document.createElementNS(SVGNS, 'circle');
+    sc.setAttribute('cx', p0.x); sc.setAttribute('cy', p0.y); sc.setAttribute('r', '9'); sc.setAttribute('class', 'g1start');
+    svg.appendChild(sc);
+  }
+  document.getElementById('g3lbl').textContent = 'Обведи букву ' + letter;
+  document.getElementById('g3showBtn').style.display = 'none';
+  document.getElementById('g3wave').classList.add('on');
+}
+function g3Pt(e) {
+  var svg = document.getElementById('g3svg');
+  var m = svg.getScreenCTM();
+  if (!m) return null;
+  var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform(m.inverse());
+}
+function g3AddInk(s) {
+  var c = document.createElementNS(SVGNS, 'circle');
+  c.setAttribute('cx', s.x); c.setAttribute('cy', s.y); c.setAttribute('r', s.dot ? '8' : '10'); c.setAttribute('class', 'g1inkdot');
+  if (g3Ink) g3Ink.appendChild(c);
+}
+function g3DotsDone() { for (var k = 0; k < g3Samples.length; k++) { if (g3Samples[k].dot && !g3Covered[k]) return false; } return true; }
+function g3Mark(p) {
+  if (!p) return;
+  var R = 24, changed = false;
+  for (var k = 0; k < g3Samples.length; k++) {
+    if (g3Covered[k]) continue;
+    var s = g3Samples[k], rr = s.r || R;
+    var dx = s.x - p.x, dy = s.y - p.y;
+    if (dx * dx + dy * dy <= rr * rr) { g3Covered[k] = true; changed = true; g3AddInk(s); }
+  }
+  return changed;
+}
+function g3Coverage() { var c = 0; for (var k = 0; k < g3Covered.length; k++) if (g3Covered[k]) c++; return g3Covered.length ? c / g3Covered.length : 0; }
+function g3StrokeEnd() {
+  if (!g3drawing) return;
+  g3drawing = false;
+  if (!g3tracing || !g3running) return;
+  if (g3Coverage() >= 0.85 && g3DotsDone()) { g3TraceDone(); return; }
+  g3Attempts++;
+  if (g3Coverage() >= 0.85 && !g3DotsDone()) {
+    document.getElementById('g3lbl').textContent = 'Обведи ещё две точки у буквы ' + g3letter + '!';
+  } else {
+    document.getElementById('g3lbl').textContent = 'Проведи по всей дорожке буквы ' + g3letter + '!';
+  }
+  if (g3Attempts >= 2) document.getElementById('g3showBtn').style.display = 'inline-block';
+}
+(function () {
+  var svg = document.getElementById('g3svg');
+  svg.addEventListener('pointerdown', function (e) {
+    if (!g3tracing || !g3running) return;
+    e.preventDefault(); g3drawing = true;
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    g3Mark(g3Pt(e));
+  });
+  svg.addEventListener('pointermove', function (e) { if (!g3drawing) return; e.preventDefault(); g3Mark(g3Pt(e)); });
+  svg.addEventListener('pointerup', g3StrokeEnd);
+  svg.addEventListener('pointercancel', g3StrokeEnd);
+})();
+function g3ShowMe() {
+  if (!g3tracing || !g3running) return;
+  for (var k = 0; k < g3Samples.length; k++) { if (!g3Covered[k]) { g3Covered[k] = true; g3AddInk(g3Samples[k]); } }
+  document.getElementById('g3lbl').textContent = 'Вот как обводится буква ' + g3letter + '!';
+  setTimeout(function () { if (g3tracing && g3running) g3TraceDone(); }, 500);
+}
+function g3TraceDone() {
+  if (!g3tracing) return;
+  g3tracing = false; g3drawing = false;
+  document.getElementById('g3showBtn').style.display = 'none';
+  document.getElementById('g3wave').classList.remove('on');
+  document.getElementById('g3lbl').textContent = 'Молодец! Буква ' + g3letter + ' обведена.';
+  document.getElementById('g3fb').innerHTML = '<span class="green">Молодец! Буква ' + g3letter + ' — гласная, красная.</span>';
+  melody(); popHero(true);
+  var it = G3[g3i], idx = g3i;
+  playSound(it.snd, function () {
+    if (curScreen === 'scr-g3' && g3running && g3i === idx) {
+      setTimeout(function () { if (curScreen === 'scr-g3' && g3running && g3i === idx && !g3tracing) g3Next(); }, 900);
+    }
+  });
+}
+function g3Next() { g3i++; g3tracing = false; g3drawing = false; if (g3i >= G3.length) { g3Finish(); return; } g3Show(); }
+function g3Finish(skipped) {
+  g3running = false; g3tracing = false;
+  document.getElementById('g3body').style.display = 'none';
+  document.getElementById('g3Skip').style.display = 'none';
+  document.getElementById('g3Rew').classList.add('show');
+  jingle(); confetti();
+  if (skipped) praise(); else playSound('v07');
+}
+
+/* ===== ЗАДАНИЕ 4. ВСТАВЬ ГЛАСНЫЕ БУКВЫ ===== */
+var G4 = [
+  { w: 'дом', st: 1, img: 'images/w_dom.jpg', snd: 'w_dom' },
+  { w: 'сыр', st: 1, img: 'images/w_syr.jpg', snd: 'w_syr' },
+  { w: 'кит', st: 1, img: 'images/w_kit.jpg', snd: 'w_kit' },
+  { w: 'дуб', st: 1, img: 'images/w_dub.jpg', snd: 'w_dub' },
+  { w: 'мак', st: 1, img: 'images/w_mak.jpg', snd: 'w_mak' },
+  { w: 'мама', st: 2, img: 'images/w_mama.jpg', snd: 'w_mama' },
+  { w: 'луна', st: 2, img: 'images/w_luna.jpg', snd: 'w_luna' },
+  { w: 'окно', st: 2, img: 'images/w_okno.jpg', snd: 'w_okno' },
+  { w: 'кирпичи', st: 2, img: 'images/w_kirpichi.jpg', snd: 'w_kirpichi' },
+  { w: 'колобок', st: 2, img: 'images/w_kolobok.jpg', snd: 'w_kolobok' },
+  { w: 'карандаш', st: 2, img: 'images/w_karandash.jpg', snd: 'w_karandash' }
+];
+var G4ORDER = [];
+var G4VOW = ['А', 'О', 'У', 'И', 'Э', 'Ы', 'Я', 'Ё', 'Ю', 'Е'];
+var g4i = 0, g4errs = 0, g4locked = false, g4running = false, g4left = 0;
+
+function g4BuildOrder() {
+  G4ORDER = shuffle(G4.map(function (it, k) { return k; }));
+}
+function g4Start() {
+  g4i = 0; g4errs = 0; g4locked = false; g4running = true;
+  g4BuildOrder();
+  document.getElementById('g4Rew').classList.remove('show');
+  document.getElementById('g4Skip').style.display = 'none';
+  document.getElementById('g4body').style.display = 'flex';
+  g4Show();
+  playSound('v08');
+}
+function g4Show() {
+  if (g4i >= G4ORDER.length) { g4Finish(); return; }
+  var it = G4[G4ORDER[g4i]];
+  g4locked = false; g4errs = 0; g4left = 0;
+  document.getElementById('g4n').textContent = g4i + 1;
+  var img = document.getElementById('g4img'); img.style.display = ''; img.onerror = function () { this.style.display = 'none'; }; img.src = it.img; img.alt = it.w;
+  var box = document.getElementById('g4word'); box.innerHTML = '';
+  var uniq = [];
+  for (var k = 0; k < it.w.length; k++) {
+    var ch = it.w[k];
+    var s = document.createElement('span');
+    if (isVowel(ch)) {
+      s.className = 'g4l bled';
+      s.textContent = ch;
+      g4left++;
+      if (uniq.indexOf(ch.toUpperCase()) < 0) uniq.push(ch.toUpperCase());
+    } else {
+      s.className = 'g4l cons';
+      s.textContent = ch;
+    }
+    box.appendChild(s);
+  }
+  var opts = uniq.slice();
+  while (opts.length < 5) {
+    var cn = G4VOW[Math.floor(Math.random() * G4VOW.length)];
+    if (opts.indexOf(cn) < 0) opts.push(cn);
+  }
+  shuffle(opts);
+  var vv = document.getElementById('g4vars'); vv.innerHTML = '';
+  opts.forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'g4var'; b.textContent = c;
+    b.addEventListener('click', function () { g4PickVar(c, b); });
+    vv.appendChild(b);
+  });
+  document.getElementById('g4fb').innerHTML = '&nbsp;';
+  document.getElementById('g4Skip').style.display = 'none';
+}
+function g4PickVar(ch, btn) {
+  if (!g4running || g4locked) return;
+  var cells = document.querySelectorAll('#g4word .g4l.bled');
+  var found = null;
+  for (var k = 0; k < cells.length; k++) { if (cells[k].textContent.toUpperCase() === ch) { found = cells[k]; break; } }
+  if (found) {
+    found.classList.remove('bled');
+    found.classList.add('g4done');
+    ding();
+    g4left--;
+    if (g4left <= 0) g4Win();
+  } else {
+    g4errs++;
+    btn.classList.add('no'); setTimeout(function () { btn.classList.remove('no'); }, 450);
+    popHero(false); almost();
+    if (g4errs >= 3) document.getElementById('g4Skip').style.display = 'inline-block';
+  }
+}
+function g4Win() {
+  var it = G4[G4ORDER[g4i]];
+  g4locked = true;
+  hush(); melody(); popHero(true);
+  document.getElementById('g4fb').innerHTML = '<span class="green">Верно! ' + it.w + '</span>';
+  var cur = g4i;
+  playSound(it.snd, function () {
+    if (curScreen !== 'scr-g4' || !g4running || g4i !== cur) return;
+    setTimeout(function () {
+      if (curScreen !== 'scr-g4' || !g4running || g4i !== cur) return;
+      g4Next();
+    }, 900);
+  });
+}
+function g4Next() { g4i++; g4locked = false; if (g4i >= G4ORDER.length) { g4Finish(); return; } g4Show(); }
+function g4Finish(skipped) {
+  g4running = false; g4locked = false;
+  document.getElementById('g4body').style.display = 'none';
+  document.getElementById('g4Skip').style.display = 'none';
+  document.getElementById('g4Rew').classList.add('show');
+  jingle(); confetti();
+  if (skipped) praise(); else playSound('v09');
+}
+
+/* ===== ФИНАЛ: ЗВЁЗДОЧКА + МАМЕ ===== */
+var momShown = false;
+function showMom() {
+  if (momShown) return;
+  momShown = true;
+  document.getElementById('momBox').style.display = 'block';
+  document.getElementById('againBtn').style.display = 'inline-block';
+}
+function playZvez() {
+  var v = document.getElementById('vZvez');
+  try { v.muted = false; v.play().catch(function () { v.muted = true; try { v.play().catch(function () {}); } catch (e) {} }); } catch (e) {}
+  setTimeout(function () { if (curScreen === 'scr-zvezda') showMom(); }, 16000);
+}
+document.getElementById('vZvez').addEventListener('ended', showMom);
+['vNach', 'vItog'].forEach(function (id) {
+  var v = document.getElementById(id);
+  if (v) v.addEventListener('ended', function () { try { v.currentTime = 0; } catch (e) {} });
+});
+
+/* кнопки */
+document.querySelectorAll('[data-click]').forEach(function (el) {
+  var code = el.getAttribute('data-click');
+  el.removeAttribute('onclick');
+  tap(el, new Function(code));
+});
+document.querySelectorAll('#g1heroes .g1hero').forEach(function (el) {
+  var n = parseInt(el.getAttribute('data-h'), 10);
+  tap(el, function () { g1Pick(n, el); });
+});
+document.querySelectorAll('#g2q .g2num').forEach(function (el) {
+  var n = parseInt(el.getAttribute('data-n'), 10);
+  tap(el, function () { g2Pick(n, el); });
+});
+window.show = showScreen;
+
+var lv0 = document.getElementById('logoV');
+try { lv0.play().catch(function () {}); } catch (e) {}
+
+(function () {
+  var h = (location.hash || '').replace('#', '');
+  var map = { video: 'scr-video', g1: 'scr-g1', g2: 'scr-g2', g3: 'scr-g3', g4: 'scr-g4', itog: 'scr-itog', zvezda: 'scr-zvezda' };
+  if (h && map[h]) showScreen(map[h]);
+})();
+</script>
+</body>
+</html>
